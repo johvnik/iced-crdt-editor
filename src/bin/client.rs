@@ -32,7 +32,8 @@ enum NetEvt {
 #[derive(Debug, Clone)]
 enum Msg {
     Edit(text_editor::Action),
-    Tick, // heartbeat to repaint unfocused window
+    Net(NetEvt),
+    // Tick, // heartbeat to repaint unfocused window
 }
 
 /* ───── connection state just for the title bar / UI --------------------- */
@@ -143,9 +144,10 @@ impl Model {
             .into()
     }
 
-    /* ----- heartbeat every 30 ms → Msg::Tick ---------------------------- */
+    /* -----  ---------------------------- */
     fn subscription(_s: &Self) -> Subscription<Msg> {
-        time::every(std::time::Duration::from_millis(30)).map(|_| Msg::Tick)
+        // Subscribe to messages coming in.
+        Subscription::none()
     }
 }
 

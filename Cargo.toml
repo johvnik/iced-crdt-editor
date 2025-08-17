@@ -4,9 +4,15 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-futures-util = "0.3.31"
+anyhow = "1.0.98"
+async-trait = "0.1.88"
+bincode = "2.0.1"
+chrono = "0.4.41"
+futures-util = "0.3"
 iced = { git = "https://github.com/iced-rs/iced", features = ["tokio"] }
-loro = "1.5.10"
-tokio = { version = "1.47.1", features = ["fs", "macros", "net", "rt-multi-thread", "sync"] }
-tokio-tungstenite = "0.27.0"
-uuid = { version = "1.17.0", features = ["v4"] }
+loro = "1.5"
+serde = "1.0.219"
+sqlx = "0.8.6"
+tokio = { version = "1.47", features = ["fs", "macros", "net", "rt-multi-thread", "sync"] }
+tokio-tungstenite = "0.27"
+uuid = { version = "1", features = ["v4"] }
